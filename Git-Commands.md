@@ -27,3 +27,7 @@ Remove a deleted during a conflict:
 
 Rebase our current branch to parent branch (our branch getting rebased and manual merge conflicts favor parent branch:
 <pre> git rebase -Xours [name_of_parent_branch] </pre>
+
+## Reseting
+Reset local to be exactly like origin:
+git reset --hard origin/[branch_to_reset]
