@@ -22,5 +22,8 @@ Squash commits by rebasing through the last X commits:
 Rebase current branch to parent branch and manually resolve conflict:
 <pre> git rebase [name_of_parent_branch] </pre>
 
+Remove a deleted during a conflict:
+<pre> git rm [relative_path_to_file] </pre>
+
 Rebase our current branch to parent branch (our branch getting rebased and manual merge conflicts favor parent branch:
 <pre> git rebase -Xours [name_of_parent_branch] </pre>
