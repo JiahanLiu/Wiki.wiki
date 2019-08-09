@@ -30,4 +30,4 @@ Rebase our current branch to parent branch (our branch getting rebased and manua
 
 ## Reseting
 Reset local to be exactly like origin:
-git reset --hard origin/[branch_to_reset]
+<pre> git reset --hard origin/[branch_to_reset] </pre>
