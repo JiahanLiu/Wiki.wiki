@@ -11,6 +11,9 @@ Displays information on how the index will be modified:
 Adding all updated tracked files:
 <pre> git add -u </pre>
 
+Remove a deleted file form the index:
+<pre> git rm --cached [relative_path_to_file] </pre>
+
 ## Modify/Squash Commits
 Squash commits by rebasing through the last X commits:
 <pre> git rebase -i HEAD~X </pre>
