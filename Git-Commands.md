@@ -5,7 +5,7 @@ Create new branch on local machine and switch to it:
 <pre> git checkout -b [name_of_your_new_branch] </pre>
 
 ## Creating a Commit
-Seeing the index will be modified:
+Displays information on how the index will be modified:
 <pre> git status </pre>
 
 Adding all updated tracked files:
