@@ -8,6 +8,9 @@ Create new branch on local machine and switch to it:
 Seeing the index will be modified:
 <pre> git status </pre>
 
+Adding all updated tracked files:
+<pre> git add -u </pre>
+
 ## Modify/Squash Commits
 Squash commits by rebasing through the last X commits:
 <pre> git rebase -i HEAD~X </pre>
