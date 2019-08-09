@@ -29,6 +29,7 @@ Rebase our current branch to parent branch (our branch getting rebased and manua
 <pre> git rebase -Xours [name_of_parent_branch] </pre>
 
 Resolve merge conflicts by accepting ours (or theirs) for an whole file:
+Find all conflicts: ```grep -lr '<<<<<<<' .```
 <pre> git rebase --ours [relative_path_to_file] </pre>
 
 ## Resetting
