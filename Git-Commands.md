@@ -4,6 +4,10 @@ Vaguely ordered by when each command is used in development cycle.
 Create new branch on local machine and switch to it:
 <pre> git checkout -b [name_of_your_new_branch] </pre>
 
+## Modify/Squash Commits
+Squash commits by rebasing through the last X commits:
+<pre> git rebase -i HEAD~X </pre>
+
 ## Rebasing
 Rebase current branch to parent branch and manually resolve conflict:
 <pre> git rebase [name_of_parent_branch] </pre>
