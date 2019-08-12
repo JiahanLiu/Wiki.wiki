@@ -35,3 +35,6 @@ Find all conflicted files: ```grep -lr '<<<<<<<' .```
 ## Resetting
 Reset local to be exactly like origin:
 <pre> git reset --hard origin/[branch_to_reset] </pre>
+
+Interactively Clean Untracked Files:
+<pre> git clean -di </pre>
