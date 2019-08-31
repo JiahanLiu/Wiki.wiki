@@ -1,4 +1,5 @@
-Dockerfile are the instructions for generating a docker image. Docker runs docker images to programs in the exact dependency environment specified by the dockerfile. 
+# What is Docker
+Dockerfile are the instructions for generating a docker image. A container is a runtime image. The dockerfile specifies the exact dependencies and environment which the container will run in. Docker is a container engine. A container engine allows a container to access the host's read-only libraries and kernel. 
 
 ## Basic Dockerfile
 ```
@@ -6,7 +7,7 @@ Dockerfile are the instructions for generating a docker image. Docker runs docke
 From python:3
 
 # Add script to
-ADD ./Hello.py ./
+COPY ./Hello.py ./
 
 # Execute script
 CMD [ "python", "./Hello.py" ]
