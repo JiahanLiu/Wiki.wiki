@@ -12,4 +12,12 @@ ADD ./Hello.py ./
 CMD [ "python", "./Hello.py" ]
 ```
 
-## View Images
+## Basic Commands
+Build image named [image] from Dockerfile in [path]. -t is the option for tag/name of the image.
+```
+docker build -t [image] [path]
+```
+Run image with tagged [tag]
+```
+docker run [tag]
+```
