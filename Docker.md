@@ -16,7 +16,7 @@ CMD [ "python", "./Hello.py" ]
 ## Basic Commands
 Build image named [image] from Dockerfile in [path]. -t is the option for tag/name of the image.
 ```
-docker build -t [image] [path]
+docker build -t [image-name] [path]
 ```
 Run image with tagged [tag]
 ```
