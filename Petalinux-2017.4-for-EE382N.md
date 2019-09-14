@@ -126,7 +126,7 @@ petalinux-build -c device-tree
 
 ### For Ubuntu 18.04 fix issue with generating DTB
 
-In Ubuntu 18.04 there is a bug that prevents dtb from building. To fix this find all the `sanity.bbclass` inside your `/opt/pkg/pentalinux` directory and change the `sanity_check_locale` function in all four locations.
+In Ubuntu 18.04 there is a bug that prevents dtb from building. To fix this find all the `sanity.bbclass` inside your `/opt/pkg/pentalinux` directory and change the `sanity_check_locale` function in all four files.
 
 ```
 $ find . -name "sanity.bbclass"
