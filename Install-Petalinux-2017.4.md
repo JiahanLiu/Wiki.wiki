@@ -18,6 +18,10 @@ Download or move them to your ubuntu machine.
 
 # Install the dependencies
 
+```
+sudo apt-get install -y gcc git make net-tools libncurses5-dev tftpd zlib1g-dev libssl-dev flex bison libselinux1 gnupg wget diffstat chrpath socat xterm autoconf libtool tar unzip texinfo zlib1g-dev gcc-multilib build-essential libsdl1.2-dev libglib2.0-dev zlib1g:i386 screen pax gzip
+```
+
 | Tool/Library | Version |
 | ----------- | ----------- |
 | python      | Python 3.6.8 |
@@ -34,6 +38,36 @@ Download or move them to your ubuntu machine.
 | openssl devel    |  	1.0.2g-1ubuntu4.10         |
 | flex   | 2.6.0-11         |
 | bison   |  	bison (GNU Bison) 3.0.4         |
-| aaaa | bbbb |
-| aaaa | bbbb |
+| libselinux | 2.4-3build2  |
+| gnupg | 1.4.20-1ubuntu3.1  |
+| wget | GNU Wget 1.17.1 built on linux-gnu. |
+| diffstat | diffstat version 1.61  |
+| chrpath | chrpath version 0.16  |
+| socat | socat version 1.7.3.1 on Feb 2 2016 21:25:06  |
+| xterm | XTerm(322)  |
+| autoconf | autoconf (GNU Autoconf) 2.69  |
+| libtool |  2.4.6-0.1  |
+| tar  | tar (GNU tar) 1.28  |
+| unzip | UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.  |
+| texinfo | 6.1.0.dfsg.1-5  |
+| zliblg-dev  | 1:1.2.8.dfsg-2ubuntu4.1  |
+| gcc-multilib  | 4:5.3.1-1ubuntu1  |
+| build-essential  | 12.1ubuntu2  |
+|  libsd11.2-dev  | 1.2.15+dfsg1-3  |
+| libglib2.0-dev  | 2.48.2-0ubuntu1  |
+| SDL-devel  | 1.2.15+dfsg1-3  |
+| glibc-devel  | 12.1ubuntu2  |
+| 32-bit glibc  | 4:5.3.1-1ubuntu1  |
+| glib2-devel  | 2.48.2-0ubuntu1  |
+| automake | automake (GNU automake) 1.15  |
+|  screen  | Screen version 4.03.01 (GNU) 28-Jun-15  |
+| pax  | 1:20151013-1  |
+|  gzip  |  	gzip 1.6  |
+| libtool-bin | 2.4+ |
 
+## Run the PetaLinux installer
+
+```
+mkdir -p /opt/pkg/petalinux/
+./petalinux-v2017.4-final-installer.run /opt/pkg/petalinux/
+```
