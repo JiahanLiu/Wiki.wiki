@@ -18,6 +18,11 @@ Download or move them to your ubuntu machine.
 
 # Install the dependencies
 
+| Syntax      | Description |
+| ----------- | ----------- |
+| Header      | Title       |
+| Paragraph   | Text        |
+
 * python 3.4.0 or 3.5.2 or 3.6.8
 * dos2unix 6.0.4
 * ip utility, iproute2-ss151103
@@ -37,7 +42,19 @@ Download or move them to your ubuntu machine.
 * GNU Wget 1.17.1 built on linux-gnu
 * diffstat version 1.61 
 * chrpath version 0.16 
+* socat version 1.7.3.1 on Feb 2 2016 21:25:06 
+* XTerm(322) 
+* autoconf (GNU Autoconf) 2.69 
+* 2.4.6-0.1 
+* tar (GNU tar) 1.28 
+* UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP. 
+* 6.1.0.dfsg.1-5 
+* 1:1.2.8.dfsg-2ubuntu4.1 
 * aabbbb
 * aabbbb
 * aabbbb
-
+* aabbbb
+* aabbbb
+* aabbbb
+* aabbbb
+* aabbbb
