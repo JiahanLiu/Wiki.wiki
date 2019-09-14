@@ -1,6 +1,6 @@
 # Petalinux 2017.4 Work Flow on Personal Ubuntu Machine for EE382N-4
 
-I had a local ubuntu machine, but you can get a free Ubuntu machine from:
+I had a local ubuntu machine connected to the UT network and was able to sftp into it from my zedboard since my zedboard was on the UT network. You can get a free Ubuntu machine from:
 * Google Cloud Platforms's free tier compute engine.
 * Install virtualbox for a Ubuntu virtual machine.
 * Duo-boot Ubuntu
@@ -98,7 +98,113 @@ I used this petalinux-create command to create the project for lab 1:
 petalinux-create -t project -n Lab_1 -s ./avnet-digilent-zedboard-v2017.4-final.bsp --template zynq
 ```
 
+If you cannot create the project, it's likely that your file ownership and permissions are set correctly. I used chmod 700 and chown to my user.
+
 # Obtain the zed_master.dts
 
-sftp into the LRC machines to get the zed_master.dts file found in `/home/projects/courses/fall_19/ee382n-16715/arch/labs`
+Intall sftp on to your machine.
+ 
+sudo sftp into the LRC machines to get the zed_master.dts file found in `/home/projects/courses/fall_19/ee382n-16715/arch/labs`
 
+```
+sftp> cd /home/projects/courses/fall_19/ee382n-16715/arch/labs
+sftp> get zed_master.dts
+```
+
+## Configure the Petalinux Project
+
+Sudo Sftp into your LRC machine and copy your entire vivado project. 
+
+Run the `petalinux-config --get-hw-description=~/vivado/Lab_1/Lab_1.sdk/system_wrapper_hw_platform_0/ -p ~/petalinux/Lab_1/`. Note the `--get-hw-description` field should match the path which you copied your vivado project into. 
+
+Choose `Image Packaging Configuration` and then `Root File System Type` and `SD Card`. Exit and wait for the process to run. 
+
+## Build the device tree
+```
+petalinux-build -c device-tree
+```
+
+### For Ubuntu 18.04 fix issue with generating DTB
+
+In Ubuntu 18.04 there is a bug that prevents dtb from building. To fix this find all the `sanity.bbclass` inside your `/opt/pkg/pentalinux` directory and change the `sanity_check_locale` function.
+
+```
+$ find . -name "sanity.bbclass"
+./components/yocto/source/microblaze_lite/layers/core/meta/classes/sanity.bbclass
+./components/yocto/source/arm/layers/core/meta/classes/sanity.bbclass
+./components/yocto/source/microblaze_full/layers/core/meta/classes/sanity.bbclass
+./components/yocto/source/aarch64/layers/core/meta/classes/sanity.bbclass
+```
+
+Add the return statement before the `sanity_check_locale` function does anything. The final function should look like:
+
+```
+def sanity_check_locale(d):
+    """
+    Currently bitbake switches locale to en_US.UTF-8 so check that this locale actually exists.
+    """
+    return # disabling check
+    import locale
+    try:
+        locale.setlocale(locale.LC_ALL, "en_US.UTF-8")
+    except locale.Error:
+        raise_sanity_error("You system needs to support the en_US.UTF-8 locale.", d)
+```
+
+You can find the dtb file in 
+```
+./images/linux
+```
+
+## Merge the DTB files
+First decompile the dtb into an editable source file:
+```
+dtc –I dtb –O dts –o system.dts system.dtb
+```
+Copy the Master .dts to this working directory. Do not edit the master file.
+```
+cp ../zed_master.dts     zed_copy.dts
+```
+
+Edit the zed_copy.dts file. Remove the entire amba_pl section. Replace it with the amba_pl section from the system.dts file that was created earlier. 
+
+To compile the modified zed_copy.dts into an updated .dtb file use the following command:
+```
+dtc   –I dts   –O dtb   –o system.dtb     zed_copy.dts
+```
+
+# Get your .dtb file from your Ubuntu Machine to your Zedboard
+
+Install sftp server on your machine following:
+[guide part 1](https://linuxconfig.org/how-to-setup-ftp-server-on-ubuntu-18-04-bionic-beaver-with-vsftpd) 
+[guide part 2](https://linuxconfig.org/how-to-setup-sftp-server-on-ubuntu-18-04-bionic-beaver-with-vsftpd)
+
+Now go into your zedboard and sftp into your ubuntu machine and get the `system.dtb` and `zed_master.dts` file and put it into the `/media/ee382n/` directory.
+
+If this is the first time you want to make the ee382n directory and mount it. You will have to mount every time you reboot.
+```
+cd /media
+mkdir ee382n
+cd ee382n
+mkdir BOOT
+mount /dev/mmcblk0p1 BOOT/
+```
+```
+sftp <your Ubuntu Machine Username>@<your Ubuntu Machine's IP on UT Network'
+ 
+sftp> cd petalinux/Lab_2/images/linux
+sftp> get system.dtb
+sftp> get system_wrapper.bit
+sftp> quit
+```
+You need move the current .dtb and .bit files to dated backup files:
+```
+mv uImage-zynq-zed.dtb    uImage-zynq-zed.dtb.3.11.18
+mv system_wrapper.bit      system_wrapper.3.11.
+```
+Now copy the new files to this directory.
+```
+cp ../system_wrapper.bit   ./
+cp ../system.dtb     uImage-zynq-zed.dtb
+```
+Reboot the system to see results. For lab 1, the blue light is a good sanity indicator.
