@@ -18,11 +18,22 @@ Download or move them to your ubuntu machine.
 
 # Install the dependencies
 
-| Syntax      | Description |
+| Tool/Library | Version |
 | ----------- | ----------- |
-| aaaa      | aaaa       |
-| aaaa   | aaa        |
-| aaaa   | aaa        |
-| aaaa   | aaa        |
-| aaaa   | aaa        |
+| python      | Python 3.6.8 |
+| dos2unix   |  	dos2unix 6.0.4 (2013-12-30)         |
+| ip   |  	ip utility, iproute2-ss151103         |
+| gawk   | GNU Awk 4.1.3, API: 1.1 (GNU MPFR 3.1.4, GNU MP 6.1.0)         |
+| xvfb   | xorg-server 1.18.4         |
+| git   | git version 2.7.4         |
+| make   | GNU Make 3.81         |
+| netstat   | net-tools 1.60, netstat 1.42 (2001-04-15)         |
+| ncurses devel    |  	6.0+20160213-1ubuntu1         |
+| tftp server    |  	0.17-18ubuntu2         |
+| zlib devel (also, install 32-bit of this version)    |  	1:1.2.8.dfsg-2ubuntu4.1         |
+| openssl devel    |  	1.0.2g-1ubuntu4.10         |
+| flex   | 2.6.0-11         |
+| bison   |  	bison (GNU Bison) 3.0.4         |
+| aaaa | bbbb |
+| aaaa | bbbb |
 
