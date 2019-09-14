@@ -1,14 +1,13 @@
-#Install Petalinux 2017.4 on Local Machine for EE382N-4
+# Petalinux 2017.4 Work Flow on Personal Ubuntu Machine for EE382N-4
 
 I had a local ubuntu machine, but you can get a free Ubuntu machine from:
 * Google Cloud Platforms's free tier compute engine.
 * Install virtualbox for a Ubuntu virtual machine.
 * Duo-boot Ubuntu
 
-The official instructions are [here](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2018_3/ug1144-petalinux-tools-reference-guide.pdf). This guide documents all the steps I followed and search stackoverflow for. 
-I did this on Ubuntu 18.04 but the official supported version Ubuntu 16.04. I will detail the bug fixes to get Petalinux to work on Ubuntu 18.04.
+The official instructions are [here](https://www.xilinx.com/support/documentation/sw_manuals/xilinx2018_3/ug1144-petalinux-tools-reference-guide.pdf). This guide documents all the steps to install and use Petalinuxu to generate a DTB. I did this on Ubuntu 18.04 but the official supported version Ubuntu 16.04. I will detail the bug fixes to get Petalinux to work on Ubuntu 18.04.
 
-You will need sudo access. Throughout the process, you have to make sure the petalinux installer and petalinux processes have access to your installation directory and petalinux files. **You will need chmod all relevant files described below to 700 and chown to your user.** This guide assumes you will make the correct chmod and chown settings for the files as you follow the guide or troubleshoot incorrect file permissions yourself.  
+You will need sudo access. Throughout the process, you have to make sure the petalinux installer and petalinux processes have access to your installation directory and petalinux files. **You will need chmod all relevant files described below to 700/755 and chown to your user.** This guide assumes you will make the correct chmod and chown settings for the files as you follow the guide or troubleshoot incorrect file permissions yourself.  
 
 ## Download the installers
 
@@ -67,7 +66,37 @@ sudo apt-get install -y gcc git make net-tools libncurses5-dev tftpd zlib1g-dev 
 
 ## Run the PetaLinux installer
 
+Have the installer and bsp in the same folder and cd into that folder to run the installer.
 ```
-mkdir -p /opt/pkg/petalinux/
-./petalinux-v2017.4-final-installer.run /opt/pkg/petalinux/
+$ mkdir -p /opt/pkg/petalinux/
+$ sudo chmod 755 /opt/pkg/petalinux 
+$ ./petalinux-v2017.4-final-installer.run /opt/pkg/petalinux/
 ```
+Go through the installer by pressing Q once you finish reading the agreement terms and answer yes. 
+
+# Setup the Petalinux working environment
+You should source the settings everytime you reboot.
+
+```
+$ source /opt/pkg/petalinux/settings.sh
+```
+
+Verify that the environment setting has been set:
+```
+$ echo $PETALINUX
+$ /opt/pkg/petalinux
+```
+
+# Install Zed BSP
+Make a directory for your petalinux projects
+```
+$ mkdir ~/petalinux
+```
+
+I used this petalinux-create command to create the project for lab 1:
+```
+petalinux-create -t project -n Lab_1 -s ./avnet-digilent-zedboard-v2017.4-final.bsp --template zynq
+```
+
+# Obtain the zed_master.dts
+I found the file 
