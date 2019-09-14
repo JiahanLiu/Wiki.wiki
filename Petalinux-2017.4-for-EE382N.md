@@ -87,7 +87,7 @@ $ echo $PETALINUX
 $ /opt/pkg/petalinux
 ```
 
-# Install Zed BSP
+# Create Project using Zed BSP
 Make a directory for your petalinux projects
 ```
 $ mkdir ~/petalinux
