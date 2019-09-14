@@ -100,4 +100,5 @@ petalinux-create -t project -n Lab_1 -s ./avnet-digilent-zedboard-v2017.4-final.
 
 # Obtain the zed_master.dts
 
-sftp into the LRC machines to get the zed_master.dts file found in ```/home/projects/courses/fall_19/ee382n-16715/arch/labs```
+sftp into the LRC machines to get the zed_master.dts file found in `/home/projects/courses/fall_19/ee382n-16715/arch/labs`
+
