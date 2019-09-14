@@ -20,41 +20,6 @@ Download or move them to your ubuntu machine.
 
 | Syntax      | Description |
 | ----------- | ----------- |
-| Header      | Title       |
-| Paragraph   | Text        |
+| aaaa      | aaaa       |
+| aaaa   | aaa        |
 
-* python 3.4.0 or 3.5.2 or 3.6.8
-* dos2unix 6.0.4
-* ip utility, iproute2-ss151103
-* GNU Awk 4.1.3, API: 1.1 (GNU MPFR 3.1.4, GNU MP 6.1.0) 
-* xorg-server 1.18.4 
-* git version 2.7.4  
-* GNU Make 3.81 
-* net-tools 1.60, netstat 1.42 (2001-04-15) 
-* 6.0+20160213-1ubuntu1 
-* 0.17-18ubuntu2 
-* 1:1.2.8.dfsg-2ubuntu4.1 
-* 1.0.2g-1ubuntu4.10 
-* 2.6.0-11 
-* bison (GNU Bison) 3.0.4 
-* 2.4-3build2 
-* 1.4.20-1ubuntu3.1 
-* GNU Wget 1.17.1 built on linux-gnu
-* diffstat version 1.61 
-* chrpath version 0.16 
-* socat version 1.7.3.1 on Feb 2 2016 21:25:06 
-* XTerm(322) 
-* autoconf (GNU Autoconf) 2.69 
-* 2.4.6-0.1 
-* tar (GNU tar) 1.28 
-* UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP. 
-* 6.1.0.dfsg.1-5 
-* 1:1.2.8.dfsg-2ubuntu4.1 
-* aabbbb
-* aabbbb
-* aabbbb
-* aabbbb
-* aabbbb
-* aabbbb
-* aabbbb
-* aabbbb
